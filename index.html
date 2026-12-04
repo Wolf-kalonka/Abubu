@@ -97,7 +97,7 @@ $("#rf").onsubmit=async e=>{e.preventDefault();const er=m=>$("#er").textContent=
 try{if(reg){const u=$("#id").value.slice(1).toLowerCase();
 if(!/^[a-z][a-z0-9_]{2,19}$/.test(u))return er("ID: 3–20 символов, латиница, цифры и _, начинается с буквы");
 const{data:free,error:e1}=await sb.rpc("username_available",{name:u});if(e1)return er("Ошибка базы: "+e1.message);if(!free)return er("Этот ID уже занят");
-const{data,error}=await sb.auth.signUp({email:ml,password:pw,options:{data:{username:u,first_name:$("#fn").value.trim(),last_name:$("#ln").value.trim()}}});
+const{data,error}=await sb.auth.signUp({email:ml,password:pw,options:{emailRedirectTo:location.origin+location.pathname,data:{username:u,first_name:$("#fn").value.trim(),last_name:$("#ln").value.trim()}}});
 if(error)return er(error.message);if(!data.session)return er("Письмо отправлено. Подтверди почту и войди.")}
 else{const{error}=await sb.auth.signInWithPassword({email:ml,password:pw});if(error)return er(error.message)}}
 finally{$("#go").disabled=false}};
